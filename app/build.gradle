@@ -1,0 +1,80 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+import java.util.Properties
+import java.io.FileInputStream
+
+// Load keystore properties
+def props = new Properties()
+def propsFile = rootProject.file("keystorecredentials.properties")
+
+if (propsFile.exists()) {
+    props.load(new FileInputStream(propsFile))
+}
+
+android {
+
+    namespace 'com.example.sample_apps'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.sample_apps"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        multiDexEnabled true
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildFeatures {
+        dataBinding true
+    }
+
+    signingConfigs {
+        release {
+            if (propsFile.exists()) {
+                storeFile rootProject.file(props['keyStore'])
+                storePassword props['keyStorePassword']
+                keyAlias props['keyAlias']
+                keyPassword props['keyAliasPassword']
+            }
+        }
+    }
+
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            debuggable false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+
+        debug {
+            minifyEnabled false
+            debuggable true
+        }
+    }
+
+    splits {
+        abi {
+            enable false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation libs.appcompat
+    implementation libs.material
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+    implementation 'com.github.mik3y:usb-serial-for-android:3.5.1'
+}
