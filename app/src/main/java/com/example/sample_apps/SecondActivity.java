@@ -10,7 +10,6 @@ public class SecondActivity extends AppCompatActivity {
 
     private TextView txtWeightSecond;
     private ImageButton btnRefreshSecond;
-    private String savedWeight;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,15 +24,20 @@ public class SecondActivity extends AppCompatActivity {
         btnRefreshSecond.setOnClickListener(v -> {
             updateWeight();
         });
-
     }
 
     private void updateWeight() {
+
         if (MachineHolder.machine != null) {
-            String latestWeight = MachineHolder.machine.getWeightValue();
+
+            String latestWeight =
+                    MachineHolder.machine.getWeightValue();
+
             if (latestWeight != null) {
-                txtWeightSecond.setText(latestWeight);
+                txtWeightSecond.setText("Live Weight: " + latestWeight);
             }
+        } else {
+            txtWeightSecond.setText("Machine Not Connected");
         }
     }
 }
