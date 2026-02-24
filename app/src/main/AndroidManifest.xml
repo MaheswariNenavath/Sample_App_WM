@@ -5,7 +5,9 @@
 
     <!-- Internet (optional if not using API) -->
     <uses-permission android:name="android.permission.INTERNET"/>
-
+    <uses-permission android:name="android.permission.USB_PERMISSION" />
+    <uses-permission android:name="android.permission.SERIAL_PORT"
+        tools:ignore="ProtectedPermissions" />
     <!-- Bluetooth Permissions -->
     <uses-permission android:name="android.permission.BLUETOOTH"/>
     <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>

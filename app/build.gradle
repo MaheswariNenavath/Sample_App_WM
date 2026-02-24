@@ -43,6 +43,20 @@ android {
         }
     }
 
+    ndkVersion "25.1.8937393"
+
+    externalNativeBuild {
+        ndkBuild {
+            path "src/main/jni/Android.mk"
+        }
+    }
+
+    defaultConfig {
+        ndk {
+            abiFilters "armeabi-v7a", "arm64-v8a"
+        }
+    }
+
 
     buildTypes {
         release {

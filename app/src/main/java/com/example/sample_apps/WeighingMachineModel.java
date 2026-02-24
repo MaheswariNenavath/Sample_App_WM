@@ -21,7 +21,7 @@ public class WeighingMachineModel {
         return baudRate;
     }
 
-    public String getSerialPort(String port) {
+    public String getSerialPort() {
         return serialPort;
     }
 
@@ -33,4 +33,3 @@ public class WeighingMachineModel {
         this.weightValue = weightValue;
     }
 }
-
